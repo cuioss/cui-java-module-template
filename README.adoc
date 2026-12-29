@@ -63,7 +63,8 @@ The key must *not* contain spaces. They are used for creating urls as well.
 * `README.adoc` -> the badges on top
 * `pom.xml`
 * `.github/project.yml` -> `name`, `description`, `sonar.project-key`, `pages.reference` only
-* `CLAUDE.md`, `.claude/skills/release/SKILL.md` -> the repository slug
+* `AGENTS.md` -> the project name, coordinates and description in the first paragraph, and the "Project notes" section
+* `.claude/skills/release/SKILL.md` -> the repository slug
 * `src/site/site.xml`
 * `src/site/asciidoc/about.adoc`
 

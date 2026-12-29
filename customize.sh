@@ -98,10 +98,12 @@ replace_in_file ".github/project.yml" "^description: Template for cuioss Java mo
 replace_in_file ".github/project.yml" "project-key: cuioss_cui-java-module-template" "project-key: ${PROJECT_SONAR_ID}"
 replace_in_file ".github/project.yml" "reference: cui-java-module-template" "reference: ${PROJECT_KEY}"
 
-# Update CLAUDE.md and the release runbook (repository slug only).
+# Update AGENTS.md (project name and description) and the release runbook (repository slug only).
 # .github/workflows/release.yml is deliberately NOT touched: its template-repository exclusion must
 # keep naming cuioss/cui-java-module-template, otherwise the new repository could never release.
-replace_in_file "CLAUDE.md" "cuioss/cui-java-module-template" "cuioss/${PROJECT_KEY}"
+replace_in_file "AGENTS.md" "cui-java-module-template" "${PROJECT_KEY}"
+replace_in_file "AGENTS.md" "de.cuioss:${PROJECT_KEY}" "${PROJECT_GROUP_ID}:${PROJECT_KEY}"
+replace_in_file "AGENTS.md" "Template module for cuioss open source projects." "${PROJECT_DESCRIPTION}"
 # Only the `--repo` arguments: the template-exclusion literal quoted in the runbook must stay.
 replace_in_file ".claude/skills/release/SKILL.md" "repo cuioss/cui-java-module-template" "repo cuioss/${PROJECT_KEY}"
 
@@ -125,5 +127,5 @@ echo " - Add ${PROJECT_KEY} to 'consumers:' in cuioss-organization/.github/proje
 echo " - Apply branch protection / merge queue with cuioss-organization/branch-protection."
 echo ""
 echo "To reset to original values, you can use Git to revert changes:"
-echo "  git checkout -- pom.xml README.adoc CLAUDE.md .claude/skills/release/SKILL.md .github/project.yml src/site/site.xml src/main/java/module-info.java"
+echo "  git checkout -- pom.xml README.adoc AGENTS.md .claude/skills/release/SKILL.md .github/project.yml src/site/site.xml src/main/java/module-info.java"
 echo "And then run this script again with the desired values in customization.properties."
